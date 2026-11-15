@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awake for Mac</title>
+<meta name="description" content="Awake is a Mac menu bar app that keeps your MacBook working with the lid closed, no external monitor needed, so builds, downloads and AI agents finish while you're away.">
+<meta property="og:title" content="Awake for Mac">
+<meta property="og:description" content="Close the lid. Your Mac keeps working.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path fill="currentColor" d="M4 7h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V7Zm12 1.5h1.5a2.5 2.5 0 0 1 0 5H16V12h1.5a1 1 0 0 0 0-2H16V8.5ZM3 20h15v1.5H3V20Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M15 3.5h3l-3 3h3M19.5 8h2l-2 2h2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M5 5.5h14a1 1 0 0 1 1 1v9H4v-9a1 1 0 0 1 1-1Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2 18.5h20"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10H7Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5 4.5 5.3v5.9c0 4.6 3.1 8.8 7.5 10.3 4.4-1.5 7.5-5.7 7.5-10.3V5.3L12 2.5Zm-1.2 13.2-3.4-3.4 1.2-1.2 2.2 2.2 4.6-4.6 1.2 1.2-5.8 5.8Z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="m10.3 3 -.5 2.3-1.6.9-2.2-.8-1.7 2.9 1.7 1.6v1.9L4.3 13.4 6 16.3l2.2-.8 1.6.9.5 2.3h3.4l.5-2.3 1.6-.9 2.2.8 1.7-2.9-1.7-1.6v-1.9l1.7-1.6L18 5.4l-2.2.8-1.6-.9-.5-2.3h-3.4Z"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 3v8M7 6.2a7 7 0 1 0 10 0"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 4 7 12l8 8"/></symbol>
+    <symbol id="i-lockslash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M6.5 10.5h11v9h-11zM8.5 10.5V8a3.5 3.5 0 0 1 6.6-1.6"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 4l16 16"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4.5" y="9" width="13" height="6" rx="1" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M21.5 10.5v3"/></symbol>
+    <symbol id="i-display" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 20h6M12 16v4"/></symbol>
+    <symbol id="i-aspect" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7 11V9h3M17 13v2h-3"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="3" fill="currentColor"/><path fill="currentColor" d="M6.5 18a6.5 6.5 0 0 1 11 0 8 8 0 0 1-11 0Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.4" d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icon.svg" alt="">Awake</a>
+    <nav class="site-nav" aria-label="Site">
+      <a class="optional" href="#menu">How it works</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Close the lid. Your Mac keeps working.</h1>
+        <p class="lede">Awake is a menu bar app that keeps your Mac awake, even with the lid shut and no monitor plugged in, so builds, downloads and AI agents finish while you're away.</p>
+        <div class="cta-row">
+          <a class="button" href="#menu">See how it works</a>
+          <span class="cta-note">Coming soon for macOS 13 or later on Apple Silicon</span>
+        </div>
+      </div>
+
+      <div class="scene">
+        <svg viewBox="0 0 480 330" role="img" aria-label="A MacBook, seen from the side, closes its lid and keeps running">
+          <defs>
+            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a48cff" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#a48cff" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0" stop-color="#f0b35a" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#f0b35a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#cfc8e6"/>
+              <stop offset="1" stop-color="#8e86ad"/>
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="240" cy="292" rx="200" ry="10" fill="#000" opacity="0.35"/>
+
+          <rect x="70" y="262" width="340" height="16" rx="7" fill="url(#alu)"/>
+          <rect x="96" y="278" width="40" height="4" rx="2" fill="#6f6890"/>
+          <rect x="344" y="278" width="40" height="4" rx="2" fill="#6f6890"/>
+
+          <g class="lid">
+            <rect class="screen-glow" x="86" y="262" width="300" height="70" fill="url(#glow)"/>
+            <rect x="84" y="253" width="318" height="9" rx="4.5" fill="url(#alu)"/>
+            <rect x="92" y="261" width="302" height="2" rx="1" fill="#2b2452"/>
+          </g>
+
+          <g class="hinge-light">
+            <circle cx="404" cy="270" r="26" fill="url(#lamp)"/>
+            <circle cx="404" cy="270" r="3.5" fill="#ffd9a0"/>
+          </g>
+        </svg>
+
+        <div class="status" aria-live="polite">
+          <span class="status-pill">
+            <span class="dot" aria-hidden="true"></span>
+            Working, lid closed
+            <time id="elapsed">0:00:00</time>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="menu">
+    <div class="wrap">
+      <div>
+        <div class="menu" id="demo">
+          <div class="page" data-page="main">
+            <div class="card on" id="awake-card">
+              <div class="card-head">
+                <span class="icon"><svg><use href="#i-cup" id="awake-icon"/></svg></span>
+                <strong>Stay Awake</strong>
+                <span class="spacer"></span>
+                <span class="count" id="remaining"></span>
+                <button class="switch" role="switch" aria-checked="true" aria-label="Stay Awake" id="awake-switch"></button>
+              </div>
+              <div class="chips" role="group" aria-label="How long">
+                <button aria-pressed="true" data-minutes="0">Always</button>
+                <button aria-pressed="false" data-minutes="60">1 hour</button>
+                <button aria-pressed="false" data-minutes="120">2 hours</button>
+                <button aria-pressed="false" data-minutes="240">4 hours</button>
+              </div>
+            </div>
+
+            <div class="tiles" id="tiles">
+              <button class="tile" id="guard-button"><svg><use href="#i-laptop"/></svg>Close Lid, Keep Working</button>
+              <button class="tile" id="lock-button"><svg><use href="#i-lock"/></svg>Lock &amp; Leave</button>
+            </div>
+
+            <div class="card on" id="guard-card" hidden>
+              <div class="card-head">
+                <span class="icon"><svg><use href="#i-shield"/></svg></span>
+                <strong>Close the lid</strong>
+                <span class="spacer"></span>
+                <span class="count" id="guard-count">2:00</span>
+                <button class="stop" id="stop-button">Stop</button>
+              </div>
+            </div>
+
+            <hr>
+            <div class="footer-row">
+              <button data-go="settings"><svg><use href="#i-gear"/></svg>Settings</button>
+              <button id="quit-button"><svg><use href="#i-power"/></svg>Quit</button>
+            </div>
+          </div>
+
+          <div class="page" data-page="settings" hidden>
+            <button class="back" data-go="main"><svg><use href="#i-chevron"/></svg>Settings</button>
+            <div class="rows">
+              <div class="row"><span class="icon"><svg><use href="#i-lockslash"/></svg></span><span>Don't Auto-Lock</span><button class="switch small" role="switch" aria-checked="true" aria-label="Don't Auto-Lock"></button></div>
+              <div class="row"><span class="icon"><svg><use href="#i-battery"/></svg></span><span>No Lid Sleep on Battery</span><button class="switch small" role="switch" aria-checked="false" aria-label="No Lid Sleep on Battery"></button></div>
+              <div class="row"><span class="icon"><svg><use href="#i-display"/></svg></span><span>Virtual Display</span><button class="switch small" role="switch" aria-checked="false" aria-label="Virtual Display"></button></div>
+              <div class="row"><span class="icon"><svg><use href="#i-aspect"/></svg></span><span>Resolution</span><span class="value">1080p</span></div>
+              <div class="row"><span class="icon"><svg><use href="#i-person"/></svg></span><span>Launch at Login</span><button class="switch small" role="switch" aria-checked="true" aria-label="Launch at Login"></button></div>
+              <div class="row"><span class="icon"><svg><use href="#i-globe"/></svg></span><span>Language</span><span class="value">System</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="try-hint" id="demo-note" aria-live="polite">This copy of the menu works. Try it.</p>
+      </div>
+
+      <div>
+        <h2>Everything lives in one small menu</h2>
+        <p class="intro">Awake sits in your menu bar as a coffee cup. There's no window and no Dock icon. Three things cover almost every way of leaving your Mac.</p>
+        <ul class="uses">
+          <li>
+            <h3>Stay Awake</h3>
+            <p>Stops your Mac from going to sleep. Leave it on, or have it turn itself off after 1, 2 or 4 hours.</p>
+          </li>
+          <li>
+            <h3>Close Lid, Keep Working</h3>
+            <p>Leaves the screen unlocked behind a closed lid, so an AI agent using computer use can keep clicking and typing. Close the lid within two minutes. The moment it opens again, the screen locks.</p>
+          </li>
+          <li>
+            <h3>Lock &amp; Leave</h3>
+            <p>Locks the screen right away and keeps the Mac awake behind it. Terminal jobs, downloads and syncs carry on. Anything that needs the screen waits until you unlock.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>How a closed Mac stays awake</h2>
+        <p>A MacBook stays awake with its lid closed only when it sees an external display. Awake adds an invisible one, so you don't need a monitor, a dummy plug or a dongle.</p>
+        <p><strong>The invisible display only exists while you're away.</strong> When you're back, Awake removes it, so your pointer and windows never wander onto a screen you can't see.</p>
+        <p><strong>On battery, macOS sleeps whenever the lid closes,</strong> display or not. If you turn on No Lid Sleep on Battery, Awake asks for your administrator password and turns sleep off until you're back. A watchdog turns it on again if Awake quits, at 10% battery, or after 12 hours.</p>
+      </div>
+      <ul class="settings-list" aria-label="Settings">
+        <li><b>Don't Auto-Lock</b><span>Keeps the display on and the screen saver away while Awake is on, so your Mac doesn't lock itself in the middle of a task.</span></li>
+        <li><b>No Lid Sleep on Battery</b><span>Off until you turn it on. Lets a closed Mac stay awake on battery, and stops at 20% charge or if the Mac gets hot.</span></li>
+        <li><b>Virtual Display</b><span>Turn the invisible display on yourself, at 1080p, 1080p HiDPI or 4K.</span></li>
+        <li><b>Launch at Login</b><span>Starts Awake when you log in, and picks up where you left off.</span></li>
+        <li><b>Language</b><span>English or 简体中文, or follow macOS.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Good to know before you leave</h2>
+        <dl class="specs">
+          <div><b>macOS 13 or later</b>Ventura and newer</div>
+          <div><b>Apple Silicon</b>M-series Macs</div>
+          <div><b>No data collected</b><a href="privacy.html">Privacy policy</a></div>
+        </dl>
+      </div>
+      <ul class="limits">
+        <li>The guard watches the lid. With an external keyboard or display attached, someone at your desk could still use a closed Mac, and the menu tells you so.</li>
+        <li>A closed Mac that's awake gets warm. Keep it out of bags and sleeves.</li>
+        <li>Macs managed by an employer can force a lock that Awake can't prevent.</li>
+        <li>On macOS 27, a new display can be mistaken for a TV. If that happens, Awake asks you to set System Settings › Displays › When connected to TV to Use as Extended Display, with a button that opens it.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Awake</span>
+    <nav aria-label="Footer">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
