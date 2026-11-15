@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Awake Support</title>
-<meta name="description" content="Fixes for common Awake problems, and how to get help.">
+<title>LeaveOn Support</title>
+<meta name="description" content="Fixes for common LeaveOn problems, and how to get help.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +14,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="./"><img src="icon.svg" alt="">Awake</a>
+    <a class="brand" href="./"><img src="icon.svg" alt="">LeaveOn</a>
     <nav class="site-nav" aria-label="Site">
       <a href="support.html" aria-current="page">Support</a>
       <a href="privacy.html">Privacy</a>
@@ -25,12 +25,12 @@
 <main class="doc">
   <div class="wrap">
     <h1>Support</h1>
-    <p class="updated">Something not working? Start here. If it's not covered, <a href="https://github.com/kinlu/awake/issues">open an issue on GitHub</a> with your macOS version and what you saw in the menu.</p>
+    <p class="updated">Something not working? Start here. If it's not covered, <a href="https://github.com/kinlu/leaveon/issues">open an issue on GitHub</a> with your macOS version and what you saw in the menu.</p>
 
     <h2>My Mac sleeps when I close the lid</h2>
     <ul>
-      <li><strong>On battery:</strong> macOS always sleeps when the lid closes on battery, even with a display attached. Turn on No Lid Sleep on Battery in Awake's Settings, or plug in the power adapter.</li>
-      <li><strong>On power, macOS 27:</strong> a new display can be held aside as a TV. Open System Settings › Displays and set When connected to TV to Use as Extended Display. If this is the cause, Awake's menu shows a message with an Open Settings button.</li>
+      <li><strong>On battery:</strong> macOS always sleeps when the lid closes on battery, even with a display attached. Turn on No Lid Sleep on Battery in LeaveOn's Settings, or plug in the power adapter.</li>
+      <li><strong>On power, macOS 27:</strong> a new display can be held aside as a TV. Open System Settings › Displays and set When connected to TV to Use as Extended Display. If this is the cause, LeaveOn's menu shows a message with an Open Settings button.</li>
       <li>Use Close Lid, Keep Working or Lock &amp; Leave before you close the lid. They turn on the invisible display for you. With Stay Awake alone, turn on Virtual Display in Settings.</li>
     </ul>
 
@@ -40,16 +40,16 @@
     <p>To check whether sleep is off, run <code>pmset -g | grep SleepDisabled</code>. A value of 1 means it's off.</p>
 
     <h2>My Mac still locks itself</h2>
-    <p>Turn on Don't Auto-Lock in Settings. It only works while Stay Awake is on. Macs managed by an employer can enforce a lock that Awake can't override.</p>
+    <p>Turn on Don't Auto-Lock in Settings. It only works while Stay Awake is on. Macs managed by an employer can enforce a lock that LeaveOn can't override.</p>
 
     <h2>My pointer disappears off the edge of the screen</h2>
-    <p>The invisible display sits to the right of your built-in screen. Awake removes it when you come back from Close Lid, Keep Working or Lock &amp; Leave. If you turned on Virtual Display yourself in Settings, turn it off there.</p>
+    <p>The invisible display sits to the right of your built-in screen. LeaveOn removes it when you come back from Close Lid, Keep Working or Lock &amp; Leave. If you turned on Virtual Display yourself in Settings, turn it off there.</p>
 
     <h2>Someone could use my closed Mac</h2>
     <p>The guard locks the screen when the lid opens. With an external keyboard, mouse or display attached, a closed Mac can still be used without opening the lid. The menu warns you when that's the case. Unplug them, or use Lock &amp; Leave instead.</p>
 
     <h2>Sending logs with a bug report</h2>
-    <p>Awake writes lid, lock and display events to the macOS log. This command shows the last 30 minutes:</p>
+    <p>LeaveOn writes lid, lock and display events to the macOS log. This command shows the last 30 minutes:</p>
     <pre><code>/usr/bin/log show --last 30m --predicate 'subsystem == "com.local.awake"'</code></pre>
     <p>Read them before you share them, and remove anything you'd rather keep private.</p>
   </div>
@@ -57,7 +57,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span>© 2026 Awake</span>
+    <span>© 2026 LeaveOn</span>
     <nav aria-label="Footer">
       <a href="support.html">Support</a>
       <a href="privacy.html">Privacy</a>
