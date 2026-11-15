@@ -31,7 +31,7 @@
 
     <h2>What stays on your Mac</h2>
     <ul>
-      <li><strong>Your settings</strong>, such as the timer, resolution and language, are saved in LeaveOn's preferences on your Mac.</li>
+      <li><strong>Your settings</strong>, such as the timer, resolution and language, are saved in LeaveOn's preferences on your Mac. While Screen Off &amp; Leave has the screens off, the earlier brightness of the built-in screen and keyboard is saved there too, so it can be put back, and removed once it is.</li>
       <li><strong>Event logs</strong> about the lid, screen lock and virtual display go to the macOS system log on your Mac. They contain no personal content and never leave your Mac.</li>
       <li><strong>Two small files</strong> are written only while No Lid Sleep on Battery is in use: an empty flag file in LeaveOn's Application Support folder, and a process ID file in <code>/var/run</code>. Both are deleted when the session ends.</li>
     </ul>
@@ -41,6 +41,7 @@
 
     <h2>Permissions</h2>
     <p>LeaveOn doesn't ask for access to your files, contacts, location, camera, microphone or screen contents. It reads whether the lid is closed, whether the screen is locked, and battery level and temperature state, only to decide when to keep your Mac awake and when to stop.</p>
+    <p>Screen Off &amp; Leave asks for Accessibility permission. While the screens are off, LeaveOn watches whether keyboard and mouse input comes from a real device or from software, so it can lock the screen when a person touches the Mac. It doesn't record, save or send what you type or where you click, and it stops watching when the session ends.</p>
 
     <h2>Stores and subscription services</h2>
     <p>If you get LeaveOn through a third-party store or subscription service, that service may collect data such as licence status and how often apps are opened, under its own privacy policy. LeaveOn adds nothing to it.</p>

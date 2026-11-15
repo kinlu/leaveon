@@ -31,7 +31,7 @@
     <ul>
       <li><strong>On battery:</strong> macOS always sleeps when the lid closes on battery, even with a display attached. Turn on No Lid Sleep on Battery in LeaveOn's Settings, or plug in the power adapter.</li>
       <li><strong>On power, macOS 27:</strong> a new display can be held aside as a TV. Open System Settings › Displays and set When connected to TV to Use as Extended Display. If this is the cause, LeaveOn's menu shows a message with an Open Settings button.</li>
-      <li>Use Close Lid, Keep Working or Lock &amp; Leave before you close the lid. They turn on the invisible display for you. With Stay Awake alone, turn on Virtual Display in Settings.</li>
+      <li>Use Close Lid, Keep Working or Screen Off &amp; Leave before you close the lid. They turn on the invisible display for you. With Stay Awake alone, turn on Virtual Display in Settings.</li>
     </ul>
 
     <h2>The menu says "Sleep was left off"</h2>
@@ -43,10 +43,19 @@
     <p>Turn on Don't Auto-Lock in Settings. It only works while Stay Awake is on. Macs managed by an employer can enforce a lock that LeaveOn can't override.</p>
 
     <h2>My pointer disappears off the edge of the screen</h2>
-    <p>The invisible display sits to the right of your built-in screen. LeaveOn removes it when you come back from Close Lid, Keep Working or Lock &amp; Leave. If you turned on Virtual Display yourself in Settings, turn it off there.</p>
+    <p>The invisible display sits to the right of your built-in screen. LeaveOn removes it when you come back from Close Lid, Keep Working or Screen Off &amp; Leave. If you turned on Virtual Display yourself in Settings, turn it off there.</p>
 
     <h2>Someone could use my closed Mac</h2>
-    <p>The guard locks the screen when the lid opens. With an external keyboard, mouse or display attached, a closed Mac can still be used without opening the lid. The menu warns you when that's the case. Unplug them, or use Lock &amp; Leave instead.</p>
+    <p>Close Lid, Keep Working locks the screen when the lid opens. With an external keyboard, mouse or display attached, a closed Mac can still be used without opening the lid. The menu warns you when that's the case. Unplug them, or use Screen Off &amp; Leave instead: it locks the screen as soon as anyone touches the keyboard, mouse or trackpad, lid open or closed.</p>
+
+    <h2>Screen Off &amp; Leave asks for Accessibility</h2>
+    <p>Screen Off &amp; Leave needs Accessibility permission to tell a person's keyboard and mouse from the input an agent sends, and to stop a person's first touch from reaching any app. The first time, LeaveOn asks and opens System Settings › Privacy &amp; Security › Accessibility. Switch LeaveOn on there and it carries on by itself. LeaveOn doesn't keep anything you type.</p>
+
+    <h2>My external monitor still glows with the screens off</h2>
+    <p>That's expected. Screen Off &amp; Leave turns the picture on every screen black and turns off the built-in screen's and keyboard's backlights, but it leaves an external monitor's backlight alone, because changing it can leave some monitors stuck dark.</p>
+
+    <h2>The screen locked while an agent was working</h2>
+    <p>Screen Off &amp; Leave locks on a key, a click, scrolling, or the mouse moving more than a short distance, from a real device. Small bumps to the desk are ignored. An agent that sends input through a virtual keyboard or mouse device, rather than the usual way, looks like a person and locks the screen.</p>
 
     <h2>Sending logs with a bug report</h2>
     <p>LeaveOn writes lid, lock and display events to the macOS log. This command shows the last 30 minutes:</p>

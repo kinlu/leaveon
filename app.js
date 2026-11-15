@@ -35,6 +35,7 @@
   const tiles = $("#tiles");
   const guardCard = $("#guard-card");
   const guardTitle = $("strong", guardCard);
+  const guardIcon = $("#guard-icon");
   const guardCount = $("#guard-count");
   const note = $("#demo-note");
 
@@ -56,8 +57,14 @@
     remaining.textContent = awake && minutes > 0 ? clock(timerLeft) : "";
     tiles.hidden = guardPhase !== "off";
     guardCard.hidden = guardPhase === "off";
-    guardTitle.textContent = guardPhase === "guarding" ? "Working, lid closed" : "Close the lid";
-    guardCount.textContent = guardPhase === "waiting" ? clock(guardLeft) : "";
+    guardTitle.textContent = {
+      waiting: "Close the lid",
+      guarding: "Working, lid closed",
+      countdown: "Screens off in",
+      dark: "Working, screens off",
+    }[guardPhase] || "";
+    guardCount.textContent = guardPhase === "waiting" || guardPhase === "countdown" ? clock(guardLeft) : "";
+    guardIcon.closest("svg").style.opacity = guardPhase === "guarding" || guardPhase === "dark" ? "1" : "0.6";
   };
 
   const setAwake = (on) => {
@@ -79,7 +86,7 @@
     timerLeft = minutes * 60;
     awake = true;
     render();
-    say(minutes ? `Awake turns itself off in ${chip.textContent}.` : "Awake stays on until you turn it off.");
+    say(minutes ? `Stay Awake turns itself off in ${chip.textContent}.` : "Stay Awake stays on until you turn it off.");
   }));
 
   $("#guard-button").addEventListener("click", () => {
@@ -90,20 +97,25 @@
     say("Close the lid within two minutes. Opening it again locks the screen.");
   });
 
-  $("#lock-button").addEventListener("click", () => {
+  $("#screenoff-button").addEventListener("click", () => {
     awake = true;
+    guardPhase = "countdown";
+    guardLeft = 5;
     render();
-    say("On your Mac, the screen locks now and everything behind it keeps running.");
+    say("Five seconds to take your hands off the keyboard and mouse.");
   });
 
   $("#stop-button").addEventListener("click", () => {
+    const wasDark = guardPhase === "dark";
     guardPhase = "off";
     render();
-    say("Guard stopped. Your Mac is still awake.");
+    say(wasDark
+      ? "On your Mac, stopping now locks the screen first. Nobody could reach this button without waking it, so the press came from an agent."
+      : "Stopped. Your Mac is still awake.");
   });
 
   $("#quit-button").addEventListener("click", () => {
-    say("Quit closes Awake and lets your Mac sleep again.");
+    say("Quit closes LeaveOn and lets your Mac sleep again.");
   });
 
   $$("[data-go]", demo).forEach((button) => button.addEventListener("click", () => {
@@ -127,6 +139,13 @@
       if (guardLeft <= 114) {
         guardPhase = "guarding";
         say("Lid closed. The Mac stays awake and unlocked until the lid opens.");
+      }
+    }
+    if (guardPhase === "countdown") {
+      guardLeft -= 1;
+      if (guardLeft <= 0) {
+        guardPhase = "dark";
+        say("Every screen is dark and the Mac is still unlocked, so agents keep working. On your Mac, a key, a click or a nudge of the mouse would lock it now.");
       }
     }
     render();
