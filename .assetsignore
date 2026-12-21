@@ -1,0 +1,8 @@
+# Publish only the files listed with "!"; everything else in the repo stays out.
+/*
+!/index.html
+!/support.html
+!/privacy.html
+!/style.css
+!/app.js
+!/icon.svg
