@@ -25,7 +25,7 @@
 <main class="doc">
   <div class="wrap">
     <h1>Support</h1>
-    <p class="updated">Something not working? Start here. If it's not covered, <a href="https://github.com/kinlu/leaveon/issues">open an issue on GitHub</a> with your macOS version and what you saw in the menu.</p>
+    <p class="updated">Something not working? Start here. If it's not covered, email <a href="mailto:king@kinlu.dev">king@kinlu.dev</a> or <a href="https://github.com/kinlu/leaveon/issues">open an issue on GitHub</a> with your macOS version and what you saw in the menu. Questions about your purchase, billing or Setapp account go to Setapp support.</p>
 
     <h2>My Mac sleeps when I close the lid</h2>
     <ul>
@@ -59,7 +59,7 @@
 
     <h2>Sending logs with a bug report</h2>
     <p>LeaveOn writes lid, lock and display events to the macOS log. This command shows the last 30 minutes:</p>
-    <pre><code>/usr/bin/log show --last 30m --predicate 'subsystem == "com.local.awake"'</code></pre>
+    <pre><code>/usr/bin/log show --last 30m --predicate 'subsystem == "dev.kinlu.leaveon-setapp"'</code></pre>
     <p>Read them before you share them, and remove anything you'd rather keep private.</p>
   </div>
 </main>
